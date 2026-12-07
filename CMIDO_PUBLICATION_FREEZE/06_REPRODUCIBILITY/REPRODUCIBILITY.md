@@ -49,6 +49,11 @@ of the already-frozen 8Q/8R artifacts for convenience.
 - The inference unit is the forecast origin.
 - Uncertainty uses paired bootstrap and Benjamini–Hochberg multiplicity control.
 - Exact seeds and configuration details are recorded with the result artifacts and generation scripts.
+- RO1 26C.3-F derives each cell's bootstrap seed deterministically from the complete dataset–series key
+  (`zlib.crc32(f"{dataset}|{series}") % 10000` plus the fixed base seed, horizon and metric index).
+  It no longer uses process-salted `hash()`; reruns under different `PYTHONHASHSEED` values reproduce
+  byte-identical p-values, confidence intervals and BH flags
+  (`04_RESULTS/RO1/probabilistic_calibration/analysis_26c3f/RO1_step26c3f_paired_bootstrap_results.csv`).
 
 ## Source/result manifest
 
@@ -130,3 +135,19 @@ This reproducibility statement supports a review draft, not a submission claim. 
 claim journal-submission readiness.
 
 <!-- End of reproducibility statement. -->
+
+## RO1 data provenance and source-defined 2020 assumption
+
+- RO1 price data: Singapore Department of Statistics, *Construction Material Market Prices, Monthly*
+  (table TS/M211251), sourced from BCA, published on data.gov.sg under the Open Data Licence.
+- RO1 demand data: Singapore Department of Statistics, *Demand For Construction Materials, Monthly*
+  (table TS/M400901), sourced from BCA monthly supplier surveys and Enterprise Singapore trade statistics,
+  published under the same licence.
+- Snapshot coverage: prices 1999-01 to 2026-06; demand 1999-01 to 2026-05. The official pages were serving
+  data through 2026-08 when checked on 2026-12-07; the repository copy is an earlier monthly vintage.
+- Units: S$/tonne and thousand tonnes respectively, except ready-mixed concrete (S$/cubic metre and
+  thousand cubic metres). Full per-series units and source definitions are in
+  `data/metadata/RO1_data_provenance.json`.
+- The price source's May–July 2020 assumption is documented verbatim in the provenance manifest with all
+  13 affected cells. No RO1 model or result consumes a COVID indicator.
+

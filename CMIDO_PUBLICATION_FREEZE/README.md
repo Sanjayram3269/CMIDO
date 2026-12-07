@@ -59,6 +59,13 @@ Total **~495 files, ~18 MB**.
 
 - **RO1** primary-horizon (h=3) evidence is **mixed / descriptive**; CQR beats the statistical
   baseline on Winkler-80 for only 2 of 9 series. **No universal ML/conformal superiority is claimed.**
+- **RO1 26C.3-F** now uses a deterministic CRC32 seed over the dataset–series key; reruns reproduce
+  identical p-values and BH flags. The frozen artifact contains **91** BH-significant cells, with one
+  significant improvement and one significant degradation among the two primary h=3 cells.
+- **RO1 provenance is reconciled** to official SingStat tables TS/M211251 (prices) and TS/M400901
+  (demand), both sourced from BCA and published under the data.gov.sg Open Data Licence. The source's
+  May–July 2020 unchanged-price assumption is documented and verified in all 13 affected cells; no RO1
+  model consumes a COVID indicator. Units are per series; ready-mixed concrete is per cubic metre.
 - **RO2** uses procurement-process duration as a **proxy**, not supplier-specific lead time.
 - **RO2** service-risk curves are **conditional model estimates**, not calibrated operational service
   levels; the 37 paired observations do not prove statistical dependence.

@@ -151,6 +151,8 @@ interpretation.
 **Dataset B — Singapore construction-material demand.** Monthly construction-material demand activity is the
 primary empirical RO1 demand environment.
 
+Datasets A and B are official Singapore Department of Statistics (SingStat) monthly tables adapted from Building and Construction Authority (BCA) data: *Construction Material Market Prices, Monthly* (TS/M211251) and *Demand For Construction Materials, Monthly* (TS/M400901). Both are published on data.gov.sg under the Open Data Licence and begin in January 1999. Prices are in Singapore dollars per tonne, except ready-mixed concrete (per cubic metre); demand is in thousand tonnes, except ready-mixed concrete (thousand cubic metres). The price source states that May–July 2020 prices, except steel reinforcement bars in June–July 2020, were assumed unchanged from April 2020 because construction activity stopped or slowed during the pandemic. Those 13 assumed observations are documented in the provenance record; no RO1 model uses a COVID indicator.
+
 **Dataset C — SUCCESS construction logistics.** The SUCCESS benchmark is used as an operational construction
 simulation environment for RO2/RO3. It provides sites, suppliers, material demand, origin/destination structure,
 distances and travel times, and truck/capacity information. It is used for network structure, supplier/site
@@ -318,7 +320,9 @@ significance status, without overstating population-level generalization from 11
 
 **Reproducibility.** The manuscript relies on the frozen result files above. The final reproducibility package
 records the environment, seeds where available, result paths, table/figure generation paths, and the exact
-regression command used for final verification.
+regression command used for final verification. RO1's paired block bootstrap (26C.3-F) derives its per-cell
+seed deterministically from the complete dataset–series key (CRC32), so repeated runs reproduce identical
+p-values, confidence intervals and BH flags.
 
 ---
 
@@ -332,6 +336,11 @@ declared source files. No new experiments are run in this packaging step.
 The RO1 evidence is reported from `results/8Q_publication_artifacts/T1_RO1_validation_metrics.csv`. The table
 reports dataset, series, horizon, sample sizes, point-accuracy metrics, and prequential coverage/width/Winkler
 results for the calibrated forecasts.
+
+Calibration is **origin-ordered (prequential)**: each interval is calibrated on scores from earlier forecast
+origins, but those scores' targets may lie on or after the current origin. The validation metrics therefore
+describe origin-ordered calibration, not calibration restricted to already-realised outcomes. The test
+evaluation is unaffected, because every validation target precedes the first test origin (finding F-1).
 
 Key reporting discipline:
 

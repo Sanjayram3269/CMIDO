@@ -173,11 +173,11 @@ CMIDO keeps datasets in separate empirical environments unless their constructs 
 
 ### Dataset A — Singapore construction-material prices
 
-Primary empirical environment for RO1 price forecasting. Monthly observations and source/provenance information are retained.
+Primary empirical environment for RO1 price forecasting. Monthly observations (`1999-01` to `2026-06`) are retained in `data/raw/`. Source: Singapore Department of Statistics, *Construction Material Market Prices, Monthly* (table TS/M211251), adapted from Building and Construction Authority data and published on data.gov.sg under the Open Data Licence. Prices are in S$/tonne, except ready-mixed concrete (S$/cubic metre). See `data/metadata/RO1_data_provenance.json`.
 
 ### Dataset B — Singapore construction-material demand
 
-Primary empirical environment for RO1 demand forecasting, with monthly observations and explicit temporal coverage.
+Primary empirical environment for RO1 demand forecasting, with monthly observations (`1999-01` to `2026-05`). Source: Singapore Department of Statistics, *Demand For Construction Materials, Monthly* (table TS/M400901), sourced from BCA monthly supplier surveys and Enterprise Singapore trade statistics, published on data.gov.sg under the Open Data Licence. Demand is in thousand tonnes, except ready-mixed concrete (thousand cubic metres). See `data/metadata/RO1_data_provenance.json`.
 
 ### Dataset C — SUCCESS construction logistics benchmark
 
@@ -230,6 +230,8 @@ If these conditions cannot be established, the datasets remain separate experime
 # 7. RO1 — Probabilistic Forecasting
 
 RO1 is responsible for producing predictive information for construction-material **price and demand**.
+Closure status, the deterministic-seed resolution and the reconciled official data provenance are recorded in
+`docs/RO1_Final_Closure_Execution_Report.md`.
 
 ```text
 Historical observations

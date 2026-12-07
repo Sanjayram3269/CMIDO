@@ -56,9 +56,9 @@
   "package_path": "deliverables/CMIDO_FINAL_RESEARCH_PACKAGE",
   "manuscript_pdf": {
     "path": "deliverables/CMIDO_FINAL_RESEARCH_PACKAGE/04_PDF/CMIDO_PUBLICATION_MANUSCRIPT_DRAFT_V1.pdf",
-    "bytes": 1466530,
-    "sha256": "4978249fb42b8c8110c8b4207fc2e79fef584d4fac66763278bc1f21561f6b44",
-    "pages": 13,
+    "bytes": 1852005,
+    "sha256": "2971468b5c1c214d398384ecb61001cae464423d1b1ee9f74cdfd768a910e386",
+    "pages": 15,
     "embedded_figures": 6,
     "figure_files": [
       "F1_RO1_calibration_coverage.png",

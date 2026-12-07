@@ -61,6 +61,7 @@ from __future__ import annotations
 
 from pathlib import Path
 import math
+import zlib
 import numpy as np
 import pandas as pd
 
@@ -77,6 +78,29 @@ PRIMARY_INTERVAL = 0.80
 
 BOOTSTRAP_REPS = 10000
 BOOTSTRAP_SEED = 26306
+
+
+def cell_seed_offset(dataset, series):
+    """Return a stable per-cell seed offset for a dataset/series pair.
+
+    Python's built-in ``hash()`` is salted per process for strings, so using
+    it here made the bootstrap resample stream change between runs. CRC32 of
+    the complete ``dataset|series`` key is deterministic across processes and
+    Python versions, and keeps the two datasets distinct for series that share
+    a name (e.g. Cement in RO1_PRICE and RO1_DEMAND).
+    """
+    key = f"{dataset}|{series}".encode("utf-8")
+    return zlib.crc32(key) % 10000
+
+
+def cell_seed(dataset, series, horizon, metric_index):
+    """Deterministic block-bootstrap seed for one inferential cell."""
+    return (
+        BOOTSTRAP_SEED
+        + horizon * 100
+        + metric_index
+        + cell_seed_offset(dataset, series)
+    )
 
 EXPECTED_FORECAST_ROWS = 666
 
@@ -580,11 +604,11 @@ def compute_cell(df, dataset, series, horizon):
                 difference=difference,
                 block_length=block_length,
                 reps=BOOTSTRAP_REPS,
-                seed=(
-                    BOOTSTRAP_SEED
-                    + horizon * 100
-                    + len(rows)
-                    + abs(hash((dataset, series))) % 10000
+                seed=cell_seed(
+                    dataset,
+                    series,
+                    horizon,
+                    len(rows),
                 ),
             )
         )

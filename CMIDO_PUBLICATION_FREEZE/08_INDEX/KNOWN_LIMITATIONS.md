@@ -9,8 +9,14 @@ packaging purposes.** These limitations must travel with any use of this package
 ## 1. RO1 primary-horizon results are mixed / descriptive — no universal ML superiority claim
 
 - Frozen paired statistical evaluation at the primary horizon h=3 reports CQR better on Winkler-80 for
-  **6 of 9** series, BH-adjusted p<0.05 in **2 of 9**, mean series-level Δ Winkler-80 = **−17.15**
+  **6 of 9** series (1 worse, 2 equal), BH-adjusted p<0.05 in **2 of 9** — one improvement
+  (`RO1_DEMAND/Granite`) and one degradation (`RO1_PRICE/Concreting Sand`) — mean series-level
+  Δ Winkler-80 = **−17.15**
   → `04_RESULTS/RO1/probabilistic_calibration/analysis_26c3f/RO1_step26c3f_statistical_report.txt`
+- The 26C.3-F block bootstrap uses a deterministic CRC32 seed over the complete dataset–series key;
+  reruns under different `PYTHONHASHSEED` values produce byte-identical p-values, intervals and BH flags.
+  The frozen artifact contains **91** BH-significant cells (not 90); the deterministic rerun also contains 91.
+  → `04_RESULTS/RO1/probabilistic_calibration/analysis_26c3f/RO1_step26c3f_paired_bootstrap_results.csv`
 - Against conventional statistical probabilistic baselines at h=3, the ML-CQR comparison goes the other
   way: mean Δ Winkler-80 = **+110.12**, ML-CQR better **2/9**, worse **7/9**
   → `04_RESULTS/RO1/final_probabilistic_comparison/RO1_step26c3g_primary_h3_aggregate.csv`
@@ -128,3 +134,21 @@ are **not** formally registered or decision-gated.
 13. **`data/projects/cmido_project_a.json` is byte-identical to the tracked demo project**
     (`CMIDO-DEMO-001` "Residential Building Demo"); it is included in `07_SUPPLEMENTARY/fixtures/`
     only because the upload regression tests reference that path.
+
+## 14. RO1 source provenance and the 2020 price assumption (resolved 2026-12-07)
+
+- Both RO1 raw files are reconciled to official Singapore Department of Statistics tables adapted from
+  Building and Construction Authority data: *Construction Material Market Prices, Monthly* (TS/M211251)
+  and *Demand For Construction Materials, Monthly* (TS/M400901), published on data.gov.sg under the Open
+  Data Licence. Title, publisher, URLs, per-series units, currency and source definitions are recorded in
+  `data/metadata/RO1_data_provenance.json`.
+- The official price table states that May–July 2020 prices (except steel reinforcement bars in June–July
+  2020) were assumed unchanged from April 2020 because of the pandemic stoppage/slowdown. All 13 affected
+  cells in the repository file equal their April value; steel June and July vary as documented.
+- No RO1 model, feature, split, calibration rule, metric or reported result consumes a COVID indicator.
+  The source footnote and affected cells are retained; no generic flag or model-level feature was added.
+- Ready-mixed concrete is measured per cubic metre (price) and thousand cubic metres (demand), not per
+  tonne; the authoritative per-series units are in the provenance manifest.
+- The exact download timestamp was never captured and remains `null`. The snapshot ends 2026-06 (price) /
+  2026-05 (demand) and is an earlier vintage than the official page observed on 2026-12-07.
+

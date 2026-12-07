@@ -31,6 +31,8 @@ so the review copy is provided as markdown with explicit pointers to the frozen 
   `results/forecasting/probabilistic_calibration/RO1_step26c3_validation_metrics.csv`
 - Publication table:
   `results/8Q_publication_artifacts/T1_RO1_validation_metrics.csv`
+- Paired statistical output (deterministic seed, 91 BH-significant cells):
+  `results/forecasting/probabilistic_calibration/analysis_26c3f/RO1_step26c3f_paired_bootstrap_results.csv`
 - Publication figure:
   `results/8R_publication_figures/F1_RO1_calibration_coverage.png`
 
@@ -90,7 +92,9 @@ so the review copy is provided as markdown with explicit pointers to the frozen 
 
 The following statements are supported by the frozen artifacts in this packaging session:
 
-- RO1 forecasts and calibration metrics exist and are reported in the publication table T1.
+- RO1 forecasts and calibration metrics exist and are reported in the publication table T1. Validation
+  calibration is origin-ordered (prequential): scores come from earlier forecast origins, but their targets
+  may lie on or after the current origin; this is not strict real-time calibration.
 - RO2 propagation, tail, service-risk, and joint/independent sensitivity results exist and are reported in
   publication tables T2 and T3 and figures F2–F4.
 - RO3 controlled contrasts O1/O2/O3/O4 exist and are reported in publication tables T5/T6 and figures F5–F6.

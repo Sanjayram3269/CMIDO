@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.1",
+  "scope": "RO1 forecasting and conformal prediction pipeline (RO1_PRICE and RO1_DEMAND)",
+  "audit_date": "2026-12-05",
+  "reconciliation_date": "2026-12-07",
+  "status": "RECONCILED_TO_OFFICIAL_SOURCE",
+  "status_meaning": "Both raw files are reconciled to named official Singapore Department of Statistics (SingStat) tables adapted from Building and Construction Authority (BCA) data, with official title, publisher, table identifier, source URLs, description, per-series units, currency, licence and source dictionary recorded. The extraction timestamp was never captured and remains null rather than inferred. The source-defined May-July 2020 price assumption is recorded with the exact affected cells; no RO1 model consumes a COVID indicator.",
+  "datasets": [
+    {
+      "dataset_id": "RO1_PRICE",
+      "role": "Price series used by RO1 price forecasting",
+      "raw_file": {
+        "path": "data/raw/ConstructionMaterialMarketPricesMonthly.csv",
+        "sha256": "00ee12e2c20402719da21eaae3e24c266a876a85ee7636c1e309e0a3bcce2c83",
+        "bytes": 11743,
+        "layout": "wide: first column 'DataSeries', then one column per month labelled YYYYMon, newest month first",
+        "repository_copy_last_modified": "2026-09-08",
+        "official_filename": "ConstructionMaterialMarketPricesMonthly.csv",
+        "filename_matches_official_download": true
+      },
+      "frequency": "monthly",
+      "coverage": {
+        "start": "1999-01",
+        "end": "2026-06",
+        "months_per_series": 330,
+        "source_columns": "1999Jan ... 2026Jun (331 columns including DataSeries)",
+        "snapshot_note": "Repository snapshot ends 2026-06. The official page was serving data through 2026-08 when checked on 2026-12-07; the repository copy is therefore an earlier monthly vintage, not the current release.",
+        "current_source_coverage_as_observed": "1999-01 to 2026-08 (data.gov.sg, checked 2026-12-07)"
+      },
+      "series_count": 5,
+      "series_as_recorded": [
+        "Cement In Bulk (Ordinary Portland Cement)",
+        "Concreting Sand",
+        "Granite (20mm Aggregate)",
+        "Ready Mixed Concrete",
+        "Steel Reinforcement Bars (16-32mm High Tensile)"
+      ],
+      "canonical_series": [
+        "Cement",
+        "Concreting Sand",
+        "Granite",
+        "Ready Mixed Concrete",
+        "Steel Reinforcement Bars"
+      ],
+      "units": {
+        "pipeline_label": "price_dollars_per_tonne",
+        "pipeline_label_note": "This is a single label authored by experiments/RO1_forecasting/01_eda_structural.py. It is accurate for cement, steel, granite and concreting sand but not for ready-mixed concrete, whose official unit is dollars per cubic metre. No numeric value or model depends on the label; per-series units below are authoritative.",
+        "per_series": [
+          {
+            "series": "Cement In Bulk (Ordinary Portland Cement)",
+            "unit": "dollar per tonne",
+            "quantity": "market price"
+          },
+          {
+            "series": "Concreting Sand",
+            "unit": "dollar per tonne",
+            "quantity": "market price"
+          },
+          {
+            "series": "Granite (20mm Aggregate)",
+            "unit": "dollar per tonne",
+            "quantity": "market price"
+          },
+          {
+            "series": "Ready Mixed Concrete",
+            "unit": "dollar per cubic metre",
+            "quantity": "market price"
+          },
+          {
+            "series": "Steel Reinforcement Bars (16-32mm High Tensile)",
+            "unit": "dollar per tonne",
+            "quantity": "market price"
+          }
+        ],
+        "currency": "SGD",
+        "currency_evidence": "BCA Construction Price Update labels the price columns '$/Tonne' and '$/Cubic Metre'; the datasets are Singapore market prices published by a Singapore government agency, so '$' denotes Singapore dollars.",
+        "verified_against_source": true,
+        "source_unit_reference": "https://eservices.bca.gov.sg/infonet/download/cpu_sample.pdf"
+      },
+      "source_dictionary": [
+        {
+          "series": "Cement In Bulk (Ordinary Portland Cement)",
+          "definition": "Market price of ordinary Portland cement in bulk.",
+          "unit": "S$/tonne",
+          "source_note": "BCA Construction Price Update"
+        },
+        {
+          "series": "Steel Reinforcement Bars (16-32mm High Tensile)",
+          "definition": "Market price of 16-32mm high-tensile steel reinforcement bars. Prices of rebar in other dimensions may be subject to surcharge. With effect from January 2015, prices (without cut and bend) are based on fixed-price supply contracts with a contract period of one year or less.",
+          "unit": "S$/tonne",
+          "source_note": "BCA Construction Price Update"
+        },
+        {
+          "series": "Granite (20mm Aggregate)",
+          "definition": "Market price of 20mm granite aggregate, excluding local delivery charges to concrete batching plants.",
+          "unit": "S$/tonne",
+          "source_note": "BCA Construction Price Update"
+        },
+        {
+          "series": "Concreting Sand",
+          "definition": "Market price of concreting sand. With effect from 1 January 2007, prices exclude delivery charges to concrete batching plants.",
+          "unit": "S$/tonne",
+          "source_note": "BCA Construction Price Update"
+        },
+        {
+          "series": "Ready Mixed Concrete",
+          "definition": "Market price of ready-mixed concrete, Grade 40 Pump, based on contracts with non-fixed price, fixed price and market retail price.",
+          "unit": "S$/cubic metre",
+          "source_note": "BCA Construction Price Update"
+        }
+      ],
+      "provenance": {
+        "dataset_title": "Construction Material Market Prices, Monthly",
+        "table_name": "Construction Material Market Prices",
+        "publisher": "Singapore Department of Statistics (SingStat)",
+        "source_agency": "Building and Construction Authority (BCA)",
+        "table_identifier": "TS/M211251",
+        "table_url": "https://tablebuilder.singstat.gov.sg/table/TS/M211251",
+        "dataset_page_url": "https://data.gov.sg/datasets/d_29f7b431ad79f61f19a731a6a86b0247/view",
+        "source_description": "Monthly market prices of selected construction materials in Singapore, compiled by the Building and Construction Authority and published by the Singapore Department of Statistics. The data.gov.sg record states that the table is adapted from SingStat Table TS/M211251.",
+        "citation": "Singapore Department of Statistics. (2024). Construction Material Market Prices, Monthly [Dataset]. data.gov.sg. https://data.gov.sg/datasets/d_29f7b431ad79f61f19a731a6a86b0247/view",
+        "license_or_reuse_terms": "Open Data Licence (data.gov.sg): free for personal or commercial use.",
+        "license_url": "https://data.gov.sg/open-data-licence",
+        "doi": null,
+        "extraction_date": null,
+        "extraction_date_note": "The download timestamp was never recorded. The repository file's 2026-09-08 timestamp and its 2026-06 endpoint bound the snapshot but do not establish when it was downloaded, so no date is asserted.",
+        "series_match_evidence": "The repository filename is identical to the official data.gov.sg CSV filename; all five DataSeries labels are identical to the official series labels; the 330 monthly columns start at 1999-01; and the April-July 2020 values reproduce the official published history, including the steel June-July exception described in the source footnote.",
+        "identity_verification": "VERIFIED_AGAINST_OFFICIAL_SOURCE",
+        "source_release_observed": "data.gov.sg page checked 2026-12-07; page stated data through 2026-08 and monthly updates"
+      },
+      "derived_files": [
+        {
+          "path": "data/interim/RO1_price_long.csv",
+          "sha256": "37e9c5ea4c48238707cedbf5294040479104129cdf01dc8042086b53be3bbb47",
+          "rows": 1650,
+          "produced_by": "experiments/RO1_forecasting/01_eda_structural.py",
+          "transform": "wide-to-long melt; label 'YYYYMon' parsed with format='%Y%b'; values coerced to numeric; sorted by series and date; no values dropped or modified"
+        }
+      ],
+      "completeness": {
+        "missing_series_months": 0,
+        "duplicate_series_months": 0,
+        "non_positive_or_non_numeric_values": 0,
+        "handling": "No imputation, interpolation or gap filling. Monthly continuity is asserted; missing/non-numeric/non-positive values are rejected by src/evaluation/rolling_origin.validate_forecasting_data."
+      },
+      "covid_flags": {
+        "present_in_repository": false,
+        "raw_file_flag_columns": "none",
+        "source_assumption_documented": true,
+        "source_reference": "data.gov.sg dataset footnote for Construction Material Market Prices, Monthly, also printed in the BCA Construction Price Update",
+        "source_text": "In view of the lack of business transactions for construction materials due to a stoppage/slowdown of most construction activities on the back of the Covid-19 fallout, the construction material market prices in May-July 2020 (except for steel reinforcement bars in June-July 2020) are assumed unchanged from those of April 2020.",
+        "scope": "All five price series in May, June and July 2020 are assumed unchanged from April 2020, except steel reinforcement bars in June and July 2020, which are not assumed unchanged.",
+        "assumed_unchanged_cells": [
+          {
+            "series": "Cement In Bulk (Ordinary Portland Cement)",
+            "months": ["2020-05", "2020-06", "2020-07"],
+            "value": 86.1,
+            "april_2020_value": 86.1
+          },
+          {
+            "series": "Concreting Sand",
+            "months": ["2020-05", "2020-06", "2020-07"],
+            "value": 25.0,
+            "april_2020_value": 25.0
+          },
+          {
+            "series": "Granite (20mm Aggregate)",
+            "months": ["2020-05", "2020-06", "2020-07"],
+            "value": 18.4,
+            "april_2020_value": 18.4
+          },
+          {
+            "series": "Ready Mixed Concrete",
+            "months": ["2020-05", "2020-06", "2020-07"],
+            "value": 94.6,
+            "april_2020_value": 94.6
+          },
+          {
+            "series": "Steel Reinforcement Bars (16-32mm High Tensile)",
+            "months": ["2020-05"],
+            "value": 716.3,
+            "april_2020_value": 716.3,
+            "note": "Steel May 2020 is assumed unchanged; June 2020 (716.5) and July 2020 (718.4) are the source's stated exception and are observed/varying values."
+          }
+        ],
+        "assumed_cell_count": 13,
+        "verification_result": "All 13 source-assumed cells equal their April 2020 value in the repository file. Steel June 2020 (716.5) and July 2020 (718.4) differ, matching the documented exception. No other month is treated as assumed unchanged.",
+        "model_or_analysis_consumption": "none",
+        "consumption_evidence": "No RO1 model, forecast feature, split, calibration rule, metric, statistical test or reported result reads a COVID indicator. 02_temporal_stationarity.py and 03_structural_breaks.py use date windows only for descriptive diagnostics and do not feed steps 16-26.",
+        "flag_column_created": false,
+        "requirement_resolution": "The master specification requires COVID-period data-quality flags to be retained where the source indicates unchanged/assumed prices. The published source states the assumption in a footnote rather than a per-observation flag column, so there is no published flag to copy. The assumption, its exact scope and all 13 affected cells are retained here and in the audit/closure record; no generic flag, model feature or methodological change was introduced."
+      }
+    },
+    {
+      "dataset_id": "RO1_DEMAND",
+      "role": "Demand series used by RO1 demand forecasting",
+      "raw_file": {
+        "path": "data/raw/DemandForConstructionMaterialsMonthly.csv",
+        "sha256": "6b0511f63fa2094565e44fec2b62205f1fa38c8bbe1eb05399533e5ffc4ff770",
+        "bytes": 11725,
+        "layout": "wide: first column 'DataSeries', then one column per month labelled YYYYMon, newest month first",
+        "repository_copy_last_modified": "2026-09-08",
+        "official_filename": "DemandForConstructionMaterialsMonthly.csv",
+        "filename_matches_official_download": true
+      },
+      "frequency": "monthly",
+      "coverage": {
+        "start": "1999-01",
+        "end": "2026-05",
+        "months_per_series": 329,
+        "source_columns": "1999Jan ... 2026May (330 columns including DataSeries)",
+        "snapshot_note": "Repository snapshot ends 2026-05. The official page was serving data through 2026-08 when checked on 2026-12-07; the repository copy is therefore an earlier monthly vintage, not the current release.",
+        "current_source_coverage_as_observed": "1999-01 to 2026-08 (data.gov.sg, checked 2026-12-07)"
+      },
+      "series_count": 4,
+      "series_as_recorded": [
+        "Cement",
+        "Granite",
+        "Ready-Mixed Concrete",
+        "Steel Reinforcement Bars"
+      ],
+      "canonical_series": [
+        "Cement",
+        "Granite",
+        "Ready Mixed Concrete",
+        "Steel Reinforcement Bars"
+      ],
+      "units": {
+        "pipeline_label": "demand_thousand_tonnes",
+        "pipeline_label_note": "This is a single label authored by experiments/RO1_forecasting/01_eda_structural.py. It is accurate for cement, granite and steel but not for ready-mixed concrete, whose official unit is thousand cubic metres. No numeric value or model depends on the label; per-series units below are authoritative.",
+        "per_series": [
+          {
+            "series": "Cement",
+            "unit": "thousand tonnes",
+            "quantity": "demand"
+          },
+          {
+            "series": "Granite",
+            "unit": "thousand tonnes",
+            "quantity": "demand"
+          },
+          {
+            "series": "Ready-Mixed Concrete",
+            "unit": "thousand cubic metres",
+            "quantity": "demand"
+          },
+          {
+            "series": "Steel Reinforcement Bars",
+            "unit": "thousand tonnes",
+            "quantity": "demand"
+          }
+        ],
+        "currency": null,
+        "currency_note": "Demand is a physical quantity; no currency applies.",
+        "verified_against_source": true,
+        "source_unit_reference": "https://eservices.bca.gov.sg/infonet/download/cpu_sample.pdf"
+      },
+      "source_dictionary": [
+        {
+          "series": "Cement",
+          "definition": "Monthly demand for cement, obtained from suppliers through BCA's monthly surveys and Enterprise Singapore trade statistics.",
+          "unit": "thousand tonnes"
+        },
+        {
+          "series": "Granite",
+          "definition": "Monthly demand for granite, obtained from suppliers through BCA's monthly surveys and Enterprise Singapore trade statistics.",
+          "unit": "thousand tonnes"
+        },
+        {
+          "series": "Ready-Mixed Concrete",
+          "definition": "Monthly demand for ready-mixed concrete, obtained from suppliers through BCA's monthly surveys and Enterprise Singapore trade statistics.",
+          "unit": "thousand cubic metres"
+        },
+        {
+          "series": "Steel Reinforcement Bars",
+          "definition": "Monthly demand for steel bars, measured as total net imports plus production without factoring in stock levels.",
+          "unit": "thousand tonnes",
+          "source_note": "BCA Construction Price Update footnote 1"
+        }
+      ],
+      "provenance": {
+        "dataset_title": "Demand For Construction Materials, Monthly",
+        "table_name": "Demand For Construction Materials",
+        "publisher": "Singapore Department of Statistics (SingStat)",
+        "source_agency": "Building and Construction Authority (BCA)",
+        "table_identifier": "TS/M400901",
+        "table_url": "https://tablebuilder.singstat.gov.sg/table/TS/M400901",
+        "dataset_page_url": "https://data.gov.sg/datasets/d_ba3c493ad160125ce347d5572712f14f/view",
+        "source_description": "Monthly demand for construction materials. The data.gov.sg record states: 'Data are obtained from suppliers through monthly surveys conducted by Building and Construction Authority and trade statistics published by the Enterprise Singapore.' Adapted from SingStat Table TS/M400901.",
+        "citation": "Singapore Department of Statistics. (2024). Demand For Construction Materials, Monthly [Dataset]. data.gov.sg. https://data.gov.sg/datasets/d_ba3c493ad160125ce347d5572712f14f/view",
+        "license_or_reuse_terms": "Open Data Licence (data.gov.sg): free for personal or commercial use.",
+        "license_url": "https://data.gov.sg/open-data-licence",
+        "doi": null,
+        "extraction_date": null,
+        "extraction_date_note": "The download timestamp was never recorded. The repository file's 2026-09-08 timestamp and its 2026-05 endpoint bound the snapshot but do not establish when it was downloaded, so no date is asserted.",
+        "series_match_evidence": "The repository filename is identical to the official data.gov.sg CSV filename; all four DataSeries labels are identical to the official series labels; the 329 monthly columns start at 1999-01; and the series values reproduce the official published history.",
+        "identity_verification": "VERIFIED_AGAINST_OFFICIAL_SOURCE",
+        "source_release_observed": "data.gov.sg page checked 2026-12-07; page stated data through 2026-08 and monthly updates"
+      },
+      "derived_files": [
+        {
+          "path": "data/interim/RO1_demand_long.csv",
+          "sha256": "21aa8740f03414817b926246ad2a900d6cc9d13b537bbcaceb7d0e459c2f4509",
+          "rows": 1316,
+          "produced_by": "experiments/RO1_forecasting/01_eda_structural.py",
+          "transform": "wide-to-long melt; label 'YYYYMon' parsed with format='%Y%b'; values coerced to numeric; sorted by series and date; no values dropped or modified"
+        }
+      ],
+      "completeness": {
+        "missing_series_months": 0,
+        "duplicate_series_months": 0,
+        "non_positive_or_non_numeric_values": 0,
+        "handling": "No imputation, interpolation or gap filling. Monthly continuity is asserted; missing/non-numeric/non-positive values are rejected by src/evaluation/rolling_origin.validate_forecasting_data."
+      },
+      "covid_flags": {
+        "present_in_repository": false,
+        "raw_file_flag_columns": "none",
+        "source_assumption_documented": false,
+        "note": "The demand table has no unchanged/assumed-value footnote and no COVID flag. No consecutive equal values occur in this file, so there is no internal evidence of unchanged/assumed observations."
+      }
+    }
+  ],
+  "material_mapping": {
+    "authoritative_tables": [
+      "tables/RO1_material_series_mapping.csv (produced by experiments/RO1_forecasting/01b_eda_alignment.py)",
+      "SERIES_NORMALIZATION in experiments/RO1_forecasting/17_probabilistic_ml_development.py",
+      "normalize_series in experiments/RO1_forecasting/{18,19,20}_*.py"
+    ],
+    "pairs": [
+      {
+        "canonical_material": "Cement",
+        "price_series": "Cement In Bulk (Ordinary Portland Cement)",
+        "demand_series": "Cement"
+      },
+      {
+        "canonical_material": "Concreting Sand",
+        "price_series": "Concreting Sand",
+        "demand_series": null
+      },
+      {
+        "canonical_material": "Granite",
+        "price_series": "Granite (20mm Aggregate)",
+        "demand_series": "Granite"
+      },
+      {
+        "canonical_material": "Ready Mixed Concrete",
+        "price_series": "Ready Mixed Concrete",
+        "demand_series": "Ready-Mixed Concrete"
+      },
+      {
+        "canonical_material": "Steel Reinforcement Bars",
+        "price_series": "Steel Reinforcement Bars (16-32mm High Tensile)",
+        "demand_series": "Steel Reinforcement Bars"
+      }
+    ],
+    "evaluated_series": 9,
+    "note": "Price and demand are treated as separate series (dataset, series); Concreting Sand has no demand counterpart. No cross-dataset pooling of units occurs."
+  },
+  "missing_provenance_fields": [
+    "extraction or download date (not recorded at download; the snapshot is bounded by file timestamp and coverage, but the exact date is not asserted)",
+    "per-observation source flag column (not published; the source states the May-July 2020 assumption in a footnote and all 13 affected cells are recorded)"
+  ],
+  "covid_requirement": {
+    "requirement_text": "COVID-period data-quality flags must be retained where the source indicates unchanged/assumed prices.",
+    "source_indication_found": true,
+    "source_indication_form": "Dataset footnote plus BCA publication note, not a per-observation column",
+    "affected_dataset": "RO1_PRICE only",
+    "affected_cells_recorded": 13,
+    "model_level_flag_required_by_specification": false,
+    "model_level_flag_added": false,
+    "resolution": "RESOLVED_BY_SOURCE_DEFINED_ANOMALY_DOCUMENTATION",
+    "rationale": "The source indicates the assumption in a footnote and identifies its scope. That information is retained verbatim with the exact affected cells. The published CSV has no flag column to propagate, no RO1 model or result consumes a COVID indicator, and adding a model-level flag would be a methodological change not required by the specification's 'retained where the source indicates' wording."
+  },
+  "related_documents": [
+    "docs/RO1_26C3I_Provenance_And_Temporal_Integrity_Audit_v1.0.md",
+    "docs/RO1_Closure_and_Final_Evidence_Report.md",
+    "docs/RO1_Final_Closure_Execution_Report.md",
+    "docs/RO1_Final_Closure_Readiness_v1.0.md",
+    "docs/RO1_26C3A_Probabilistic_Calibration_Specification_v1.0.md",
+    "docs/CMIDO_FINAL_RESEARCH_MASTER_SPECIFICATION_v1.0.md"
+  ],
+  "closure_review": {
+    "date": "2026-12-07",
+    "scope": "repository source maps, manifests, README, docs, raw and interim data files, and Git history",
+    "historical_outcome": "Before official references were supplied, no publisher, dataset title, source URL/DOI, extraction date, licence/reuse terms, source data dictionary or price currency was found for either dataset. Those fields were correctly left null at that time; no waiver was approved.",
+    "git_history": "Both raw files were introduced in commit 2b0db93 with no source metadata in the commit or files."
+  },
+  "final_reconciliation": {
+    "date": "2026-12-07",
+    "trigger": "Official Singapore source references supplied for reconciliation",
+    "outcome": "Both datasets matched to official SingStat tables adapted from BCA data. Title, publisher, source agency, table identifiers, URLs, description, citation, licence, per-series units, currency and series definitions are recorded. Extraction date remains null because it was never captured. The COVID price assumption is documented and verified against all 13 affected cells.",
+    "identity_evidence": [
+      "Repository CSV filenames equal the official data.gov.sg download filenames",
+      "All nine series labels match the official labels exactly",
+      "Monthly coverage starts at 1999-01 with 330/329 columns, matching an official monthly table",
+      "April-July 2020 values reproduce the official history, including the steel June-July exception",
+      "Series units and definitions match the BCA Construction Price Update"
+    ],
+    "remaining_nulls_explained": {
+      "extraction_date": "Not recorded at download and not inferable from file metadata without guessing.",
+      "doi": "Neither dataset has a DOI; data.gov.sg is the canonical dataset page."
+    },
+    "numeric_impact": "None. No data value, split, model, calibration, metric, test or result artifact was changed."
+  }
+}
